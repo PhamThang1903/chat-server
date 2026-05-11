@@ -23,6 +23,10 @@ jobs:
           docker info
           docker compose version
 
+      - name: Stop previous stack
+        run: |
+          docker compose --profile app down --remove-orphans
+
       - name: Build Maven package
         run: |
           .\mvnw.cmd clean package
